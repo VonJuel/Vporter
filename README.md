@@ -9,7 +9,8 @@
   <br>
   <p><strong>Страница входа</strong></p>
   <img src="docs/screenshots/login.png" alt="Вход" width="900">
-  <p><strong>Карточка заявки и связь с Git</strong></p>
+  <p><strong>Очередь заявок и карточка инцидента</strong></p>
+  <img src="docs/screenshots/tickets.png" alt="Очередь заявок" width="900">
   <img src="docs/screenshots/ticket-drawer.png" alt="Карточка заявки" width="900">
   <p><strong>Интеграция Vporter</strong></p>
   <img src="docs/screenshots/integration.png" alt="Vporter интеграция" width="900">
