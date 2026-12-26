@@ -66,8 +66,8 @@ export function DashboardPage({ onNew }: { onNew: () => void }) {
           <div className="status-overview">
             <div className="donut-wrap">
               <svg viewBox="0 0 120 120" className="donut-svg">
-                <circle cx="60" cy="60" r="48" fill="none" stroke="#dce4df" strokeWidth="9" />
-                <circle cx="60" cy="60" r="48" fill="none" stroke="#ff5b2b" strokeWidth="9" strokeDasharray={`${closedDash} ${circumference}`} strokeLinecap="butt" transform="rotate(-90 60 60)" />
+                <circle cx="60" cy="60" r="48" fill="none" stroke="var(--line-dark)" strokeWidth="9" />
+                <circle cx="60" cy="60" r="48" fill="none" stroke="var(--accent)" strokeWidth="9" strokeDasharray={`${closedDash} ${circumference}`} strokeLinecap="butt" transform="rotate(-90 60 60)" />
               </svg>
               <div className="donut-center"><strong>{closeRate}%</strong><span>resolved</span></div>
             </div>

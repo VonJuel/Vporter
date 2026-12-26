@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Activity, GitBranch, HelpCircle, LayoutDashboard, LogOut, Menu, Plus, Search, ShieldCheck, TicketCheck, Users, X } from 'lucide-react';
+import { Activity, GitBranch, HelpCircle, LayoutDashboard, LogOut, Menu, Moon, Plus, Search, ShieldCheck, Sun, TicketCheck, Users, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { Avatar } from './UI';
 import { TicketFormModal } from './TicketFormModal';
 import type { Ticket, User } from '../types';
@@ -9,6 +10,7 @@ import { api } from '../api';
 
 export function Layout() {
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -84,7 +86,10 @@ export function Layout() {
             <Search size={15} />
             <input value={quickSearch} onChange={(e) => setQuickSearch(e.target.value)} placeholder="Поиск SD-ID..." aria-label="Поиск заявок" />
           </form>
-          <div className="top-clock">{clock.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}<span>LOCAL</span></div>
+          <div className="top-clock">{clock.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}<span className="hw-cursor" aria-hidden="true" /> LOCAL</div>
+          <button className="icon-btn theme-toggle" type="button" onClick={toggleTheme} title={theme === 'dark' ? 'Переключить на светлую тему' : 'Переключить на тёмную тему'} aria-label={theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}>
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
           <button className="btn btn-primary" onClick={() => setCreateOpen(true)}><Plus size={17} />Новая заявка</button>
         </div>
       </header>

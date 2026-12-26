@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { ArrowRight, GitBranch, LockKeyhole, Radio, ShieldCheck, Terminal } from 'lucide-react';
+import { ArrowRight, GitBranch, LockKeyhole, Moon, Radio, ShieldCheck, Sun, Terminal } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { ErrorBanner } from '../components/UI';
 
 export function LoginPage() {
   const { login, register } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('admin@servicedesk.local');
@@ -29,6 +31,9 @@ export function LoginPage() {
   };
 
   return <div className="login-page">
+    <button className="icon-btn theme-toggle login-theme-toggle" type="button" onClick={toggleTheme} title={theme === 'dark' ? 'Переключить на светлую тему' : 'Переключить на тёмную тему'} aria-label={theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}>
+      {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+    </button>
     <div className="login-visual">
       <div className="terminal-topline"><div className="brand"><div className="brand-mark">SD<span>//</span></div><div><strong>SDESK</strong><span>OPERATIONS CONSOLE</span></div></div><span className="sys-badge"><i className="online-dot" />SYS.READY</span></div>
       <div className="visual-content">
